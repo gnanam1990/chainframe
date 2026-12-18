@@ -1,0 +1,9 @@
+node_modules/
+out/
+coverage/
+cache/
+contracts/out/
+contracts/cache/
+broadcast/
+*.log
+.env
