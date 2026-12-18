@@ -1,0 +1,39 @@
+name: ci
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+env:
+  # No OpenUI install telemetry from CI.
+  DO_NOT_TRACK: "1"
+  OPENUI_TELEMETRY_DISABLED: "1"
+
+jobs:
+  check:
+    name: Lint, types, contract, tests and conformance
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: foundry-rs/foundry-toolchain@v1
+        with:
+          version: v1.5.1
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - name: Build (contract sizes must stay under EIP-170)
+        run: pnpm build
+      - name: Tests (forge, then vitest against a local anvil)
+        run: pnpm test
+      - name: Conformance (59 L1, 12 L2, 58 encoded, 58 on-chain)
+        run: pnpm conformance
+      - run: pnpm audit

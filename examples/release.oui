@@ -1,0 +1,6 @@
+root = Stack([head, stats, chart, tests, next])
+head = Card("Release 1.4", [Text("Release 1.4 is on track", "heading"), Tag("on track", "green"), Tag("demo data", "gray")])
+stats = Stack([Metric("Open bugs", 3), Metric("Merged PRs", 41)], "row")
+chart = BarChart("PRs merged per day", ["Mon", "Tue", "Wed"], [4, 9, 6])
+tests = ProgressBar("Tests passing", 87, 100)
+next = Card("Next", [Text("Fix the open bugs before the freeze."), Button("Open board", "secondary")])
