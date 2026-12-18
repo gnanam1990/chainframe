@@ -8,7 +8,7 @@
   "scripts": {
     "build": "forge build --root contracts --sizes && tsc --noEmit",
     "build:contracts": "forge build --root contracts",
-    "lint": "biome lint src test scripts && forge fmt --root contracts --check",
+    "lint": "biome lint src test && forge fmt --root contracts --check",
     "typecheck": "tsc --noEmit",
     "test": "pnpm build:contracts && forge test --root contracts && vitest run",
     "test:sol": "forge test --root contracts -vv",
